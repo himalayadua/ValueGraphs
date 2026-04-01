@@ -13,7 +13,7 @@ Today’s research splits into two directions:
 
 A third direction is **synergized**: systems where better graphs improve LLMs and better LLMs improve graphs in a loop.
 
-We are running a large, systematic experiment plan (~2,000 configurations) to understand **when and why** graphs actually help or hurt — across models, tasks, domains, and evaluation methods. That empirical base is the foundation for what comes next.
+We are running a large, systematic experiment plan (**~2,195** configurations across **23** categories; optional cross-category interaction runs bring a realistic total to **~2,250**) to understand **when and why** graphs actually help or hurt — across models, tasks, domains, and evaluation methods. That empirical base is the foundation for what comes next.
 
 ---
 
@@ -53,6 +53,7 @@ flowchart TB
 | **Graphs → LLMs** | When GraphRAG beats vanilla RAG; graph quality → downstream impact; KG-based hallucination detection; KG-guided chain-of-thought and reasoning; knowledge injection (prompting vs embedding vs fine-tuning); graphs as agent memory; context graph optimization for LLM consumption; KG-enhanced QA |
 | **Synergized**    | Self-improving KG↔LLM feedback loops, temporal co-evolution of KGs and LLM knowledge, GNN + LLM hybrid architectures                                                                                                                                                                                |
 | **Cross-cutting** | Model-size scaling effects, graph serialization for LLMs, evaluation methodology, cost-efficiency and deployment trade-offs                                                                                                                                                                         |
+| **KG-backed claim verification** | End-to-end pipeline beyond document-side KG construction: **claim extraction** from LLM-generated answers (not source documents), **entity linking** from natural-language claims to KG nodes for verification (distinct from aligning two KGs), **answer repair** after Supported/Contradicted/Unknown labels|
 
 
 We vary models, prompting strategies, domains, benchmarks, and evaluation methods across these axes to understand when and why graphs help or hurt — and to build the foundation for Value Graphs.
@@ -63,15 +64,17 @@ We vary models, prompting strategies, domains, benchmarks, and evaluation method
 
 ### Structure
 
-The full experiment plan spans approximately **2,000 configurations** organized across **20 categories** in four parts. Each category is grounded in a specific claim or open challenge from published 2025–2026 literature.
+The full experiment plan spans approximately **2,195** configurations organized across **23 categories** in **five** parts. Each category is grounded in a specific claim or open challenge from published 2025–2026 literature. **Part E** closes gaps in the KG-backed claim-verification pipeline (steps that are separate from document-to-KG extraction and from KG–KG alignment).
 
 | Part | Focus | Categories | Est. Experiments |
 |------|-------|------------|-----------------|
 | **A — LLMs → Graphs** | Building and enhancing knowledge graphs using language models | 1–5 | ~460 |
-| **B — Graphs → LLMs** | Using graph structures to improve language model performance | 6–13 | ~1,040 |
+| **B — Graphs → LLMs** | Using graph structures to improve language model performance | 6–13 | ~1,080 |
 | **C — Synergized** | Bidirectional feedback systems and hybrid architectures | 14–16 | ~200 |
-| **D — Cross-Cutting** | Scaling effects, serialization, evaluation, and deployment | 17–20 | ~270 |
-| **Total** | | **20** | **~1,970** |
+| **D — Cross-Cutting** | Scaling effects, serialization, evaluation, and deployment | 17–20 | ~290 |
+| **E — KG-Backed Claim Verification** | Claim extraction from LLM outputs, NL→KG linking for verification, answer repair | 21–23 | ~165 |
+| **Total** | | **23** | **~2,195** |
+
 
 **Category summary:**
 
@@ -84,7 +87,7 @@ The full experiment plan spans approximately **2,000 configurations** organized 
 | 5 | Temporal KG Construction and Evolution | A | ~50 |
 | 6 | GraphRAG vs. Vanilla RAG | B | ~250 |
 | 7 | Graph Construction Quality → Downstream Impact | B | ~100 |
-| 8 | KG-Based Hallucination Detection and Mitigation | B | ~120 |
+| 8 | KG-Based Hallucination Detection and Mitigation (expanded axes) | B | ~160 |
 | 9 | KG-Enhanced Chain-of-Thought and Reasoning | B | ~150 |
 | 10 | Knowledge Injection: Prompting vs. Embedding vs. Fine-Tuning | B | ~120 |
 | 11 | Graphs as Persistent Agent Memory | B | ~100 |
@@ -93,10 +96,13 @@ The full experiment plan spans approximately **2,000 configurations** organized 
 | 14 | Self-Improving KG↔LLM Feedback Loops | C | ~60 |
 | 15 | Temporal Co-Evolution of KGs and LLM Knowledge | C | ~60 |
 | 16 | GNN + LLM Hybrid Architectures | C | ~80 |
-| 17 | Model Size Scaling Effects on KG Tasks | D | ~80 |
+| 17 | Model Size Scaling Effects on KG Tasks (expanded axes) | D | ~100 |
 | 18 | Graph Serialization and Representation | D | ~60 |
 | 19 | Evaluation Methodology | D | ~50 |
 | 20 | Cost-Efficiency and Deployment Trade-offs | D | ~80 |
+| 21 | Claim Extraction from LLM Outputs | E | ~60 |
+| 22 | Entity Linking for Claim Verification (NL claim → KG) | E | ~55 |
+| 23 | Answer Repair Strategies After Claim Verification | E | ~50 |
 
 ---
 
